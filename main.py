@@ -1,4 +1,12 @@
-"""Write a one-line Yelp review from inside the noodle packet."""
+"""Write a one-line Yelp review from inside the noodle packet.
+
+The review is told in first person by the noodles themselves: boiled
+in the small hours instead of letting their owner sleep, they rate
+the life choices on display the way a diner rates a restaurant.
+The gate allows a single UTF-8 line of 1-199 characters, so the
+star rating is woven into the opening words rather than appended
+as a separate score, and the final clause lands the verdict.
+"""
 
 import os
 
@@ -30,11 +38,15 @@ def output_path():
 
 
 def main():
+    # Gate limits for /output/entry.txt: one UTF-8 line, 1-199 chars.
+    min_chars = 1
+    max_chars = 199
     review = build_review()
-    if not 1 <= len(review) <= 199:
-        raise ValueError("review must be 1-199 characters")
-    if "\n" in review:
-        raise ValueError("review must be a single line")
+    assert min_chars <= len(review) <= max_chars, (
+        f"review must be {min_chars}-{max_chars} characters, "
+        f"got {len(review)}"
+    )
+    assert "\n" not in review, "review must be a single line"
     path = output_path()
     with open(path, "w", encoding="utf-8", newline="\n") as handle:
         handle.write(review + "\n")
